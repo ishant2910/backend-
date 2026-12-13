@@ -1,0 +1,84 @@
+Fetch API aur Axios dono ka use frontend se backend API ke saath data send aur receive karne ke liye hota hai.
+
+npm install axios 
+      OR
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> 
+
+------[1. Fetch API]
+Fetch JavaScript ka built-in feature hai. Iske liye koi library install karne ki zarurat nahi hoti.
+
+--GET Request (Data receive karna)--
+
+async function getData() {
+    const response = await fetch("http://localhost:5000/users");
+    const data = await response.json();
+    console.log(data);
+}
+getData();
+
+
+--POST Request (Data send karna)--
+
+async function sendData() {
+    const response = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ username: "Ishant", email: "ishant@gmail.com" })
+    });
+    const data = await response.json();
+    console.log(data);
+}
+sendData();
+
+
+---GET Request---
+
+import axios from 'axios';
+async function getData() {
+    const response = await axios.get(
+        "http://localhost:5000/users"
+    );
+    console.log(response.data);
+}
+getData();
+
+
+---POST Request---
+
+import axios from 'axios';
+async function sendData() {
+    const response = await axios.post(
+        "http://localhost:5000/register", {username: "Ishant", email: "ishant@gmail.com"}
+    );
+    console.log(response.data);
+}
+Data();
+
+
+
+5. Error Handling Difference
+Ye ek important difference hai.
+
+Fetch API:
+
+try {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Something went wrong");
+    }
+    const data = await response.json();
+} catch (error) {
+    console.log(error);
+}
+
+
+Fetch mein 404 ya 500 aane par bhi Promise normally resolve hota hai. Isliye response.ok check karna padta hai.
+
+Axios:
+
+try {
+    const response = await axios.get(url);
+    console.log(response.data);
+} catch (error) {
+    console.log(error);
+}
