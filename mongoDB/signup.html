@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+    
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Form styling */
+#myform {
+    background: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+#myform h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+/* Text inputs */
+#myform input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+}
+
+#myform input[type="text"]:focus {
+    border-color: #2563eb;
+}
+
+/* Radio group */
+.radio-group {
+    margin: 15px 0 20px;
+}
+
+.radio-group p {
+    font-size: 15px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+/* Radio label */
+.radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 20px;
+    cursor: pointer;
+    color: #334155;
+    font-size: 15px;
+}
+
+/* Hide default radio */
+.radio-option input[type="radio"] {
+    display: none;
+}
+
+/* Custom radio circle */
+.custom-radio {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+}
+
+/* Selected radio */
+.radio-option input:checked + .custom-radio {
+    border-color: #2563eb;
+}
+
+/* Inner circle */
+.radio-option input:checked + .custom-radio::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: #2563eb;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+}
+
+/* Hover effect */
+.radio-option:hover .custom-radio {
+    border-color: #2563eb;
+}
+
+/* Submit button */
+#myform button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#myform button:hover {
+    background: #1d4ed8;
+}
+
+</style>
+    <title>APP</title>
+</head>
+
+<body>
+     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <form id = "myform">
+        <input type="text" id="username"      placeholder="enter Username"> <br>
+        <input type="text" id="password"  placeholder="enter Password"> <br>
+        <button type="submit" >submit</button>
+    </form>
+
+<script>
+
+    const form = document.getElementById("myform");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const Username = document.getElementById("username").value;
+    const Password = document.getElementById("password").value;
+
+    try {
+        const response = await axios.post("/signup", {
+            Username: Username,
+            Password: Password
+        });
+
+        console.log("Vanilla JS data:", response.data);
+
+          // Login successful hone par next page
+        window.location.href = "/home";
+
+    } catch (error) {
+        console.log("Backend Error:", error.response?.data);
+        console.log("Status:", error.response?.status);
+    }
+
+        // const response = await fetch("/register", 
+        // {
+        //     method : "POST",
+        //     headers : { "Content-Type" : "application/json"},
+        //     body: JSON.stringify({ username : username, email : email })
+        // });
+
+        // const result = await response.text();// Cause backend se text ke form me data aa raha by the use of .send()
+        //                                      // if json ke form me aaye by .json() thrn use .json() here
+        // console.log(result)                  // Data will print in console not terminal
+});
+
+</script>
+</body>
+
+</html>
